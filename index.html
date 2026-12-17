@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="EGX AI — منصة تحليل فني مستقلة للبورصة المصرية">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>EGX AI | محلل البورصة المصرية</title>
+</head>
+<body>
+<header class="topbar"><div class="brand"><div class="logo">EGX</div><div><b>EGX AI</b><small>محلل البورصة المصرية</small></div></div><span class="offline"><i></i> تحليل محلي</span></header>
+<main>
+<section class="hero"><div><p class="eyebrow">نسخة أولى مستقلة · بدون وسيط</p><h1>اقرأ السوق<br><em>قبل ما تقرر.</em></h1><p class="sub">ارفع بيانات الأسعار، ودع المحرك يحسب المؤشرات الفنية وإشارات البنية السعرية محلياً على جهازك.</p></div><div class="hero-mark">EGX<span>01</span></div></section>
+<section class="stats" id="stats"><article><small>الأسهم المحللة</small><strong id="stockCount">0</strong><span>من الملفات المستوردة</span></article><article><small>إجمالي الشموع</small><strong id="candleCount">0</strong><span>بيانات محلية</span></article><article><small>آخر تحديث</small><strong id="lastUpdate">—</strong><span>حسب وقت الاستيراد</span></article></section>
+<section class="panel"><div class="section-head"><div><p class="eyebrow">01 / مصادر البيانات</p><h2>أضف بيانات السوق</h2></div><span class="tag">Both · يومي وداخل الجلسة</span></div>
+<p class="hint">استورد ملف CSV للأسعار اليومية/المتأخرة وملفاً آخر لبيانات داخل الجلسة. البيانات لا تُرسل إلى أي خادم.</p>
+<div class="upload-grid">
+<label class="upload-card"><span class="upload-icon">↥</span><b>بيانات يومية / متأخرة</b><small>CSV · شموع يومية</small><input id="dailyFile" type="file" accept=".csv,text/csv"><span class="file-name" id="dailyName">اختر ملف CSV</span></label>
+<label class="upload-card"><span class="upload-icon">⌁</span><b>بيانات داخل الجلسة</b><small>CSV · شموع بالدقيقة أو الساعة</small><input id="intraFile" type="file" accept=".csv,text/csv"><span class="file-name" id="intraName">اختر ملف CSV</span></label>
+</div>
+<div class="format"><b>تنسيق الأعمدة المطلوب</b><code>symbol,date,time,open,high,low,close,volume</code><small>عمود time اختياري. يقبل التاريخ بصيغة YYYY-MM-DD. يمكن دمج عدة أسهم في الملف نفسه.</small></div>
+<div class="actions"><button class="primary" id="analyzeBtn">حلّل السوق الآن <span>↗</span></button><button class="secondary" id="demoBtn">جرّب بيانات توضيحية</button></div>
+<div class="notice">البيانات التوضيحية مصطنعة لا تمثل أسعاراً حقيقية أو فرصاً فعلية.</div>
+</section>
+<section class="panel"><div class="section-head"><div><p class="eyebrow">02 / لوحة التحليل</p><h2>نتائج الفحص</h2></div><span class="live-label" id="modeLabel">في انتظار البيانات</span></div>
+<div id="emptyState" class="empty"><div class="empty-chart">⌁</div><b>لم يتم استيراد بيانات بعد</b><p>ابدأ برفع ملف CSV أو شغّل البيانات التوضيحية لاستكشاف الواجهة.</p></div>
+<div id="results" hidden><div class="market-summary" id="marketSummary"></div><div class="table-wrap"><table><thead><tr><th>السهم</th><th>آخر سعر</th><th>الاتجاه</th><th>RSI</th><th>إشارة البنية</th><th>التقييم</th></tr></thead><tbody id="stockRows"></tbody></table></div><div id="details"></div></div>
+</section>
+<section class="panel"><div class="section-head"><div><p class="eyebrow">03 / إدارة المخاطر</p><h2>حاسبة حجم الصفقة</h2></div></div>
+<div class="risk-grid"><label>رأس المال (جنيه)<input id="capital" type="number" value="1000" min="1"></label><label>نسبة المخاطرة لكل صفقة %<input id="riskPct" type="number" value="0.5" min="0.1" max="2" step="0.1"></label><label>سعر الدخول<input id="entry" type="number" placeholder="مثال: 25.00" step="0.01"></label><label>وقف الخسارة<input id="stop" type="number" placeholder="مثال: 24.50" step="0.01"></label></div>
+<div class="risk-result"><small>الكمية النظرية القصوى</small><strong id="qty">—</strong><span id="riskCash">أدخل سعر الدخول ووقف الخسارة</span></div><p class="notice">الحاسبة تعليمية فقط؛ لا تحتسب عمولات وضرائب أو الانزلاق السعري أو حدود وحدات التداول. لا تعتبر الكمية أمراً للشراء.</p>
+</section>
+<section class="panel methodology"><p class="eyebrow">منهجية وحدود النسخة الأولى</p><h2>ماذا يحلل EGX AI؟</h2><div class="method-grid"><div><b>المؤشرات الفنية</b><p>EMA 20/50، RSI 14، MACD مبسط، ومتوسط الحجم.</p></div><div><b>بنية السوق SMC</b><p>قمم وقيعان محورية، كسر بنية BOS، وتحديد sweep مبسط للسيولة.</p></div><div><b>تقييم الإشارة</b><p>تجميع شروط الاتجاه والزخم والبنية؛ ليس تنبؤاً ولا ضماناً للربح.</p></div><div><b>الخصوصية</b><p>التحليل يتم داخل المتصفح. لا يوجد دخول لحساب وساطة ولا تنفيذ صفقات.</p></div></div></section>
+</main>
+<footer>EGX AI · إصدار تجريبي 0.1 <span>للتعليم والتحليل فقط</span></footer>
+<script src="app.js"></script>
+</body></html>
